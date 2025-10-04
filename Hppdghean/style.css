@@ -1,0 +1,191 @@
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: #0a0025;
+    min-height: 100vh;
+    margin: 0;
+    color: #fff;
+}
+
+#confetti {
+    position: fixed;
+    left: 0; top: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.star-bg {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+}
+.star-bg::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: transparent;
+    box-shadow:
+        20vw 10vh #fff, 40vw 20vh #fff, 60vw 30vh #fff, 80vw 40vh #fff,
+        10vw 50vh #fff, 30vw 60vh #fff, 50vw 70vh #fff, 70vw 80vh #fff,
+        90vw 90vh #fff, 15vw 85vh #fff, 85vw 15vh #fff, 55vw 55vh #fff,
+        75vw 25vh #fff, 25vw 75vh #fff, 35vw 35vh #fff, 65vw 65vh #fff;
+    animation: twinkle 3s infinite alternate;
+}
+@keyframes twinkle {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#heart-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 80px;
+}
+
+.heart {
+    background-color: #ff69b4;
+    height: 120px;
+    width: 120px;
+    position: relative;
+    transform: rotate(-45deg);
+    margin: 40px auto 20px;
+    animation: heartbeat 1.5s infinite;
+    box-shadow: 0 0 30px #ff69b4;
+    cursor: pointer;
+    transition: all 0.5s;
+    z-index: 3;
+}
+.heart:before,
+.heart:after {
+    content: "";
+    background-color: #ff69b4;
+    border-radius: 50%;
+    height: 120px;
+    width: 120px;
+    position: absolute;
+}
+.heart:before {
+    top: -60px;
+    left: 0;
+}
+.heart:after {
+    left: 60px;
+    top: 0;
+}
+@keyframes heartbeat {
+    0% { transform: scale(1) rotate(-45deg);}
+    20% { transform: scale(1.2) rotate(-45deg);}
+    40% { transform: scale(1) rotate(-45deg);}
+    60% { transform: scale(1.2) rotate(-45deg);}
+    80% { transform: scale(1) rotate(-45deg);}
+    100% { transform: scale(1) rotate(-45deg);}
+}
+
+.click-hint {
+    color: #ffd6f5;
+    font-size: 1.2em;
+    margin-top: 10px;
+    text-shadow: 0 0 10px #ff69b4;
+    font-family: 'Marck Script', cursive;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#wish-content {
+    margin-top: 40px;
+    text-align: center;
+    animation: fadeIn 1s;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(40px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    font-family: 'Marck Script', cursive;
+    color: #ffb6d5;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #ff69b4;
+}
+
+#message-container {
+    line-height: 2;
+    font-size: 1.2em;
+    min-height: 220px;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+#message::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+    color: #ff69b4;
+}
+@keyframes blink {
+    from, to { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.love-you {
+    font-family: 'Marck Script', cursive;
+    color: #ff69b4;
+    font-size: 2em;
+    margin-top: 20px;
+    text-shadow: 0 0 10px #ff69b4;
+}
+
+.small-heart {
+    background-color: #ff69b4;
+    height: 40px;
+    width: 40px;
+    position: relative;
+    transform: rotate(-45deg);
+    margin: 20px auto 0;
+    animation: heartbeat-small 1.5s infinite;
+    box-shadow: 0 0 15px #ff69b4;
+}
+.small-heart:before,
+.small-heart:after {
+    content: "";
+    background-color: #ff69b4;
+    border-radius: 50%;
+    height: 40px;
+    width: 40px;
+    position: absolute;
+}
+.small-heart:before {
+    top: -20px;
+    left: 0;
+}
+.small-heart:after {
+    left: 20px;
+    top: 0;
+}
+@keyframes heartbeat-small {
+    0% { transform: scale(1) rotate(-45deg);}
+    20% { transform: scale(1.15) rotate(-45deg);}
+    40% { transform: scale(1) rotate(-45deg);}
+    60% { transform: scale(1.15) rotate(-45deg);}
+    80% { transform: scale(1) rotate(-45deg);}
+    100% { transform: scale(1) rotate(-45deg);}
+}
+}
